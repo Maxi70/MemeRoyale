@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0a14"/><stop offset=".6" stop-color="#3b0a14"/><stop offset="1" stop-color="#120509"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#dc2626"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#fde047"/>
+    </linearGradient>
+    <radialGradient id="alarm" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#ef4444" stop-opacity=".55"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#alarm)"/>
+  <!-- alarm beams -->
+  <g fill="#ef4444" opacity=".18"><polygon points="400,70 80,330 220,360"/><polygon points="400,70 720,330 580,360"/></g>
+  <rect x="370" y="40" width="60" height="22" rx="6" fill="#52525b"/>
+  <path d="M372 62 h56 v18 a28 28 0 0 1 -56 0Z" fill="#ef4444"/>
+  <!-- smoke -->
+  <g fill="#4b5563" opacity=".7">
+    <circle cx="150" cy="190" r="60"/><circle cx="220" cy="160" r="50"/><circle cx="560" cy="170" r="66"/><circle cx="640" cy="200" r="50"/><circle cx="380" cy="190" r="44"/>
+  </g>
+  <!-- floor -->
+  <polygon points="0,660 800,660 800,800 0,800" fill="#1c1018"/>
+  <g stroke="#3b1d2a" stroke-width="3"><path d="M0 700 H800 M0 750 H800 M120 660 L40 800 M280 660 L240 800 M400 660 V800 M520 660 L560 800 M680 660 L760 800"/></g>
+  <!-- racks -->
+  <g id="rack">
+    <rect x="70" y="300" width="180" height="370" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="6"/>
+  </g>
+  <rect x="310" y="280" width="180" height="390" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="6"/>
+  <rect x="550" y="300" width="180" height="370" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="6"/>
+  <g fill="#27272a">
+    <rect x="86" y="320" width="148" height="34" rx="4"/><rect x="86" y="366" width="148" height="34" rx="4"/><rect x="86" y="412" width="148" height="34" rx="4"/><rect x="86" y="458" width="148" height="34" rx="4"/><rect x="86" y="504" width="148" height="34" rx="4"/><rect x="86" y="550" width="148" height="34" rx="4"/><rect x="86" y="596" width="148" height="34" rx="4"/>
+    <rect x="326" y="300" width="148" height="34" rx="4"/><rect x="326" y="346" width="148" height="34" rx="4"/><rect x="326" y="392" width="148" height="34" rx="4"/><rect x="326" y="438" width="148" height="34" rx="4"/><rect x="326" y="484" width="148" height="34" rx="4"/><rect x="326" y="530" width="148" height="34" rx="4"/><rect x="326" y="576" width="148" height="34" rx="4"/><rect x="326" y="622" width="148" height="34" rx="4"/>
+    <rect x="566" y="320" width="148" height="34" rx="4"/><rect x="566" y="366" width="148" height="34" rx="4"/><rect x="566" y="412" width="148" height="34" rx="4"/><rect x="566" y="458" width="148" height="34" rx="4"/><rect x="566" y="504" width="148" height="34" rx="4"/><rect x="566" y="550" width="148" height="34" rx="4"/><rect x="566" y="596" width="148" height="34" rx="4"/>
+  </g>
+  <g fill="#ef4444">
+    <circle cx="104" cy="337" r="6"/><circle cx="104" cy="429" r="6"/><circle cx="104" cy="567" r="6"/><circle cx="344" cy="363" r="6"/><circle cx="344" cy="455" r="6"/><circle cx="344" cy="593" r="6"/><circle cx="584" cy="337" r="6"/><circle cx="584" cy="475" r="6"/><circle cx="584" cy="613" r="6"/>
+  </g>
+  <g fill="#a3e635">
+    <circle cx="122" cy="383" r="6"/><circle cx="362" cy="409" r="6"/><circle cx="602" cy="521" r="6"/>
+  </g>
+  <g fill="#fbbf24"><circle cx="122" cy="521" r="6"/><circle cx="362" cy="547" r="6"/><circle cx="602" cy="383" r="6"/></g>
+  <!-- flames -->
+  <path d="M70 310 C80 240 110 250 120 200 C140 250 150 230 160 180 C180 240 200 230 210 210 C230 260 250 270 250 310Z" fill="url(#flame)"/>
+  <path d="M310 290 C320 200 350 230 370 150 C390 220 410 180 420 130 C440 210 470 200 490 290Z" fill="url(#flame)"/>
+  <path d="M550 310 C560 250 580 260 600 210 C620 250 640 220 650 190 C670 250 700 240 730 310Z" fill="url(#flame)"/>
+  <path d="M470 560 C480 520 500 530 505 500 C520 530 530 520 535 500 C545 540 550 550 550 560Z" fill="url(#flame)"/>
+  <!-- cables mess -->
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M250 640 C300 700 330 620 310 600" stroke="#22d3ee"/>
+    <path d="M490 650 C540 720 560 640 550 620" stroke="#a855f7"/>
+    <path d="M150 670 C170 730 260 740 300 700" stroke="#facc15"/>
+  </g>
+  <!-- sign -->
+  <rect x="300" y="700" width="200" height="60" rx="10" fill="#facc15" transform="rotate(-6 400 730)"/>
+  <text x="400" y="742" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="26" fill="#18181b" transform="rotate(-6 400 730)">PROD</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1b4d"/><stop offset=".7" stop-color="#2848b8"/><stop offset="1" stop-color="#3b62d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".18">
+    <ellipse cx="120" cy="320" rx="90" ry="26"/><ellipse cx="170" cy="300" rx="60" ry="26"/>
+    <ellipse cx="660" cy="420" rx="100" ry="26"/><ellipse cx="700" cy="400" rx="60" ry="24"/>
+    <ellipse cx="620" cy="180" rx="70" ry="20"/>
+  </g>
+  <g fill="#fff"><circle cx="80" cy="120" r="2"/><circle cx="240" cy="60" r="2"/><circle cx="700" cy="90" r="2"/><circle cx="540" cy="40" r="2"/></g>
+  <!-- ground -->
+  <path d="M0 700 Q400 670 800 700 V800 H0Z" fill="#14213d"/>
+  <!-- the tower of tickets -->
+  <g font-family="Arial Black, sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="#0b0a12">
+    <g transform="rotate(-4 470 660)"><rect x="370" y="630" width="200" height="60" rx="6" fill="#fde047"/><text x="470" y="668">TODO</text></g>
+    <g transform="rotate(3 480 590)"><rect x="380" y="562" width="200" height="60" rx="6" fill="#f472b6"/><text x="480" y="600">URGENT</text></g>
+    <g transform="rotate(-6 460 525)"><rect x="362" y="496" width="196" height="58" rx="6" fill="#a3e635"/><text x="460" y="533">FIX ASAP</text></g>
+    <g transform="rotate(5 478 460)"><rect x="382" y="432" width="192" height="56" rx="6" fill="#22d3ee"/><text x="478" y="468">BUG #4041</text></g>
+    <g transform="rotate(-3 466 398)"><rect x="372" y="372" width="188" height="54" rx="6" fill="#fde047"/><text x="466" y="407">P0 !!!</text></g>
+    <g transform="rotate(7 476 340)"><rect x="384" y="314" width="184" height="54" rx="6" fill="#fb923c"/><text x="476" y="349">REFACTOR</text></g>
+    <g transform="rotate(-8 462 280)"><rect x="372" y="256" width="180" height="50" rx="6" fill="#c4b5fd"/><text x="462" y="289">v2 ???</text></g>
+    <g transform="rotate(4 474 222)"><rect x="386" y="198" width="176" height="50" rx="6" fill="#f472b6"/><text x="474" y="231">ALSO THIS</text></g>
+    <g transform="rotate(-5 466 166)"><rect x="380" y="142" width="172" height="48" rx="6" fill="#a3e635"/><text x="466" y="174">MEETING</text></g>
+    <g transform="rotate(6 476 110)"><rect x="392" y="86" width="168" height="48" rx="6" fill="#22d3ee"/><text x="476" y="118">DOCS</text></g>
+    <g transform="rotate(-4 468 56)"><rect x="386" y="32" width="164" height="46" rx="6" fill="#fde047"/><text x="468" y="63">TESTS</text></g>
+    <g transform="rotate(5 474 4)"><rect x="392" y="-20" width="164" height="46" rx="6" fill="#fb923c"/></g>
+  </g>
+  <!-- tiny person seen from behind -->
+  <g transform="translate(190 610)">
+    <ellipse cx="0" cy="92" rx="44" ry="8" fill="#000" opacity=".35"/>
+    <path d="M-30 90 v-30 q0 -40 30 -40 q30 0 30 40 v30Z" fill="#7c3aed"/>
+    <rect x="-22" y="88" width="16" height="6" fill="#111"/><rect x="6" y="88" width="16" height="6" fill="#111"/>
+    <circle cx="0" cy="0" r="26" fill="#3f2a1d"/>
+    <path d="M-30 40 q-20 -10 -24 -30" stroke="#7c3aed" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M36 -20 q10 14 0 22 q-10 -8 0 -22Z" fill="#7dd3fc"/>
+  </g>
+  <path d="M230 560 Q300 480 360 470" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" opacity=".6"/>
+</svg>

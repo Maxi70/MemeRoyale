@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#2a0f45"/><stop offset="1" stop-color="#07030d"/>
+    </radialGradient>
+    <radialGradient id="crt" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#132a12"/><stop offset="1" stop-color="#030803"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".35"/></pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- glitch bars -->
+  <rect x="0" y="150" width="260" height="8" fill="#22d3ee" opacity=".5"/><rect x="560" y="210" width="240" height="6" fill="#f472b6" opacity=".5"/>
+  <rect x="80" y="620" width="200" height="6" fill="#a3e635" opacity=".4"/><rect x="600" y="640" width="160" height="10" fill="#22d3ee" opacity=".4"/>
+  <!-- eyes in the dark -->
+  <g fill="#facc15" opacity=".8"><ellipse cx="90" cy="420" rx="10" ry="5"/><ellipse cx="118" cy="420" rx="10" ry="5"/><ellipse cx="700" cy="470" rx="8" ry="4"/><ellipse cx="724" cy="470" rx="8" ry="4"/></g>
+  <!-- CRT computer -->
+  <rect x="190" y="190" width="420" height="380" rx="30" fill="#d6cfb8" stroke="#8b846d" stroke-width="8"/>
+  <rect x="222" y="222" width="356" height="276" rx="26" fill="#57534e"/>
+  <rect x="238" y="236" width="324" height="248" rx="20" fill="url(#crt)"/>
+  <!-- warning -->
+  <polygon points="400,262 470,384 330,384" fill="#facc15" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="392" y="296" width="16" height="50" rx="6" fill="#000"/><circle cx="400" cy="364" r="9" fill="#000"/>
+  <g font-family="monospace" font-weight="700" text-anchor="middle">
+    <text x="400" y="420" font-size="24" fill="#4ade80">Something happened.</text>
+    <text x="400" y="450" font-size="17" fill="#86efac">Press any key to panic</text>
+    <text x="400" y="474" font-size="14" fill="#4ade80" opacity=".7">code: 0xC0FFEE</text>
+  </g>
+  <rect x="238" y="236" width="324" height="248" rx="20" fill="url(#scan)"/>
+  <rect x="250" y="330" width="300" height="10" fill="#f472b6" opacity=".35"/>
+  <rect x="290" y="440" width="140" height="6" fill="#22d3ee" opacity=".35"/>
+  <!-- case details -->
+  <rect x="250" y="518" width="120" height="14" rx="4" fill="#8b846d"/><circle cx="560" cy="530" r="10" fill="#4ade80"/>
+  <rect x="300" y="570" width="200" height="40" fill="#b8b19a"/>
+  <rect x="220" y="606" width="360" height="40" rx="10" fill="#d6cfb8" stroke="#8b846d" stroke-width="6"/>
+  <!-- keyboard -->
+  <path d="M170 700 L630 700 L600 650 L200 650Z" fill="#c9c2aa" stroke="#8b846d" stroke-width="5"/>
+  <g fill="#a8a28c"><rect x="230" y="660" width="40" height="12" rx="2"/><rect x="280" y="660" width="40" height="12" rx="2"/><rect x="330" y="660" width="40" height="12" rx="2"/><rect x="380" y="660" width="40" height="12" rx="2"/><rect x="430" y="660" width="40" height="12" rx="2"/><rect x="480" y="660" width="40" height="12" rx="2"/><rect x="530" y="660" width="40" height="12" rx="2"/><rect x="290" y="680" width="220" height="12" rx="2"/></g>
+  <!-- glow -->
+  <ellipse cx="400" cy="360" rx="260" ry="200" fill="#4ade80" opacity=".05"/>
+</svg>

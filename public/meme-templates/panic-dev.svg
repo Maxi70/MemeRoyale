@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="70%" r="65%">
+      <stop offset="0" stop-color="#ff3b5c" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#6d0f2c" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#14081c"/>
+    </radialGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#1d1728"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c3fa0"/><stop offset="1" stop-color="#241d52"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#14081c"/>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <g fill="#ff8fa3" opacity=".14">
+    <polygon points="400,600 0,140 0,330"/><polygon points="400,600 800,140 800,330"/>
+    <polygon points="400,600 120,0 270,0"/><polygon points="400,600 530,0 680,0"/>
+  </g>
+  <!-- shelves in background -->
+  <rect x="40" y="230" width="150" height="10" rx="4" fill="#2b1838"/>
+  <rect x="610" y="250" width="150" height="10" rx="4" fill="#2b1838"/>
+  <rect x="58" y="186" width="26" height="44" rx="4" fill="#3d2a55"/><rect x="92" y="200" width="20" height="30" rx="4" fill="#552f63"/>
+  <circle cx="680" cy="226" r="22" fill="#2f6b3f"/><rect x="668" y="226" width="24" height="24" fill="#6b3b2a"/>
+  <!-- body -->
+  <path d="M190 800 C200 640 270 575 400 575 C530 575 600 640 610 800Z" fill="url(#hood)"/>
+  <path d="M340 580 L400 650 L460 580" fill="none" stroke="#1b1540" stroke-width="10" stroke-linecap="round"/>
+  <rect x="370" y="520" width="60" height="70" rx="20" fill="#e7b48f"/>
+  <!-- head -->
+  <circle cx="400" cy="400" r="128" fill="#f1c39e"/>
+  <ellipse cx="400" cy="470" rx="110" ry="60" fill="#ff3b5c" opacity=".22"/>
+  <path d="M276 380 C270 280 340 250 400 252 C470 250 540 285 524 380 C510 330 470 300 400 304 C330 300 290 330 276 380Z" fill="#2a1a12"/>
+  <path d="M340 262 l-10 -38 l34 26 l10 -40 l22 38 l26 -34 l4 40 l34 -24 l-12 40Z" fill="#2a1a12"/>
+  <!-- eyebrows -->
+  <path d="M322 330 Q350 300 382 322" fill="none" stroke="#2a1a12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M418 322 Q450 300 478 330" fill="none" stroke="#2a1a12" stroke-width="10" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="352" cy="380" r="34" fill="#fff"/><circle cx="448" cy="380" r="34" fill="#fff"/>
+  <circle cx="352" cy="386" r="8" fill="#111"/><circle cx="448" cy="386" r="8" fill="#111"/>
+  <!-- mouth -->
+  <ellipse cx="400" cy="470" rx="30" ry="40" fill="#3b0d1a"/>
+  <ellipse cx="400" cy="492" rx="18" ry="12" fill="#e04a6a"/>
+  <!-- hands on cheeks -->
+  <g fill="#f1c39e" stroke="#c98d66" stroke-width="4">
+    <ellipse cx="276" cy="452" rx="40" ry="52" transform="rotate(-12 276 452)"/>
+    <ellipse cx="524" cy="452" rx="40" ry="52" transform="rotate(12 524 452)"/>
+  </g>
+  <path d="M236 520 C230 580 220 620 210 660" stroke="url(#hood)" stroke-width="56" fill="none" stroke-linecap="round"/>
+  <path d="M564 520 C570 580 580 620 590 660" stroke="url(#hood)" stroke-width="56" fill="none" stroke-linecap="round"/>
+  <!-- sweat -->
+  <path d="M530 300 q16 26 0 40 q-16 -14 0 -40Z" fill="#7dd3fc"/>
+  <path d="M268 320 q12 20 0 30 q-12 -10 0 -30Z" fill="#7dd3fc"/>
+  <!-- exclamation -->
+  <g fill="#ffe14d" transform="rotate(14 640 330)"><rect x="628" y="268" width="22" height="70" rx="8"/><circle cx="639" cy="360" r="12"/></g>
+  <g fill="#ffe14d" transform="rotate(-14 160 330)"><rect x="148" y="268" width="22" height="70" rx="8"/><circle cx="159" cy="360" r="12"/></g>
+  <!-- laptop back -->
+  <rect x="200" y="590" width="400" height="260" rx="22" fill="url(#lid)"/>
+  <rect x="200" y="590" width="400" height="10" rx="5" fill="#ff5c7a" opacity=".9"/>
+  <circle cx="400" cy="700" r="30" fill="#5a4e78"/>
+  <rect x="250" y="630" width="70" height="40" rx="10" fill="#a3e635" transform="rotate(-8 285 650)"/>
+  <rect x="490" y="640" width="64" height="64" rx="32" fill="#22d3ee"/>
+  <text x="522" y="682" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#0b0a12">&lt;/&gt;</text>
+</svg>
