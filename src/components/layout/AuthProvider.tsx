@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
+import { ensureAnonymousSession, resetSessionCache } from '../../lib/session'
 import { syncServerClock } from '../../lib/time'
 import { AuthContext, type AuthState } from '../../hooks/authContext'
 
@@ -33,16 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     async function init() {
       try {
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
-        if (sessionError) throw sessionError
-        let current = sessionData.session?.user ?? null
-
-        if (!current) {
-          const { data, error: signInError } = await supabase.auth.signInAnonymously()
-          if (signInError) throw signInError
-          current = data.user
-        }
-        if (!current) throw new Error('Could not create an anonymous session.')
+        const current = await ensureAnonymousSession()
         await syncServerClock()
         if (cancelled) return
         setUser(current)
@@ -61,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (cancelled) return
       if (session?.user) setUser(session.user)
       if (event === 'SIGNED_OUT') {
+        resetSessionCache()
         setUser(null)
         setStatus('loading')
         setAttempt((a) => a + 1) // sign in again anonymously

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { RealtimePostgresChangesPayload } from '@supabase/supabase-js'
+import type { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import type { Meme, Room, RoomPlayer, Round, Vote } from '../types/database'
 import type { ConnectionState } from '../types/game'
@@ -50,62 +50,77 @@ export function useRoomRealtime(
     const newRow = <T,>(p: RealtimePostgresChangesPayload<Row>) => p.new as unknown as T
     const oldId = (p: RealtimePostgresChangesPayload<Row>) => (p.old as { id?: string })?.id
 
-    const channel = supabase.channel(`room:${roomId}`, {
-      config: { presence: { key: userId } },
-    })
+    const topic = `room:${roomId}`
+    let channel: RealtimeChannel | null = null
 
-    channel
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'rooms', filter: `id=eq.${roomId}` }, (p) =>
-        h().onRoom(newRow<Room>(p)),
-      )
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'room_players', filter }, (p) =>
-        h().onPlayer(newRow<RoomPlayer>(p)),
-      )
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'room_players', filter }, (p) =>
-        h().onPlayer(newRow<RoomPlayer>(p)),
-      )
-      // DELETE events cannot be filtered; we only receive the primary key.
-      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'room_players' }, (p) => {
-        const id = oldId(p)
-        if (id) h().onPlayerDeleted(id)
+    // supabase.channel() returns an existing channel with the same topic. A
+    // previous mount (React StrictMode, fast navigation) may still be tearing
+    // its channel down, so remove leftovers first and only then subscribe.
+    const connect = async () => {
+      const leftovers = supabase.getChannels().filter((c) => c.topic === `realtime:${topic}`)
+      await Promise.all(leftovers.map((c) => supabase.removeChannel(c)))
+      if (disposed) return
+
+      const ch = supabase.channel(topic, {
+        config: { presence: { key: userId } },
       })
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'rounds', filter }, (p) =>
-        h().onRound(newRow<Round>(p)),
-      )
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'rounds', filter }, (p) =>
-        h().onRound(newRow<Round>(p)),
-      )
-      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'rounds' }, (p) => {
-        const id = oldId(p)
-        if (id) h().onRoundDeleted(id)
-      })
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'memes', filter }, (p) =>
-        h().onMeme(newRow<Meme>(p)),
-      )
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'memes', filter }, (p) =>
-        h().onMeme(newRow<Meme>(p)),
-      )
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'votes', filter }, (p) =>
-        h().onVote(newRow<Vote>(p)),
-      )
-      .on('presence', { event: 'sync' }, () => {
-        if (disposed) return
-        setOnline(new Set(Object.keys(channel.presenceState())))
-      })
-      .subscribe((status) => {
-        if (disposed) return
-        if (status === 'SUBSCRIBED') {
-          setConnection('live')
-          void channel.track({ nickname, online_at: new Date().toISOString() })
-          h().onResync()
-        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
-          setConnection('reconnecting')
-        }
-      })
+      channel = ch
+
+      ch
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'rooms', filter: `id=eq.${roomId}` }, (p) =>
+          h().onRoom(newRow<Room>(p)),
+        )
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'room_players', filter }, (p) =>
+          h().onPlayer(newRow<RoomPlayer>(p)),
+        )
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'room_players', filter }, (p) =>
+          h().onPlayer(newRow<RoomPlayer>(p)),
+        )
+        // DELETE events cannot be filtered; we only receive the primary key.
+        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'room_players' }, (p) => {
+          const id = oldId(p)
+          if (id) h().onPlayerDeleted(id)
+        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'rounds', filter }, (p) =>
+          h().onRound(newRow<Round>(p)),
+        )
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'rounds', filter }, (p) =>
+          h().onRound(newRow<Round>(p)),
+        )
+        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'rounds' }, (p) => {
+          const id = oldId(p)
+          if (id) h().onRoundDeleted(id)
+        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'memes', filter }, (p) =>
+          h().onMeme(newRow<Meme>(p)),
+        )
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'memes', filter }, (p) =>
+          h().onMeme(newRow<Meme>(p)),
+        )
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'votes', filter }, (p) =>
+          h().onVote(newRow<Vote>(p)),
+        )
+        .on('presence', { event: 'sync' }, () => {
+          if (disposed) return
+          setOnline(new Set(Object.keys(ch.presenceState())))
+        })
+        .subscribe((status) => {
+          if (disposed) return
+          if (status === 'SUBSCRIBED') {
+            setConnection('live')
+            void ch.track({ nickname, online_at: new Date().toISOString() })
+            h().onResync()
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            setConnection('reconnecting')
+          }
+        })
+    }
+
+    void connect()
 
     return () => {
       disposed = true
-      void supabase.removeChannel(channel)
+      if (channel) void supabase.removeChannel(channel)
     }
   }, [roomId, userId, nickname])
 
